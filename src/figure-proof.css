@@ -1,0 +1,34 @@
+.figure-proof { display: grid; gap: 15px; }
+.proof-bar,.proof-meta,.proof-sheets figcaption,.proof-measure,.proof-measure > span { display: flex; align-items: center; }
+.proof-bar { justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.proof-meta { flex-wrap: wrap; gap: 6px 12px; color: var(--muted); font-size: 13px; }
+.proof-meta strong { color: var(--ink); }
+.proof-meta span + span { padding-left: 12px; border-left: 1px solid var(--edge-dark); }
+.proof-bar .segmented button { min-height: 33px; }
+.proof-sheets { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(10px,1.4vw,18px); }
+.proof-sheets figure { border: 1px solid var(--edge-dark); border-radius: 8px; overflow: hidden; }
+.proof-sheets figcaption,.proof-measure { background: #f6f9fc; gap: 12px; padding: 11px 16px; font-size: 13px; }
+.proof-sheets figcaption { border-bottom: 1px solid var(--edge); }
+.proof-sheets figcaption > span { font: 600 14px var(--code); color: var(--blue); }
+.proof-sheets h3 { white-space: nowrap; }
+.proof-sheets .mini-strip { margin-left: auto; width: min(42%,220px); height: 14px; box-shadow: 0 0 0 1px #162d4614; }
+.proof-sheets .chart-preview { height: clamp(236px,min(33vw,92dvh - 293px),504px); padding: 12px; }
+.proof-measure { border-top: 1px solid var(--edge); gap: 8px 18px; }
+.proof-measure > span { min-width: 0; gap: 6px; }
+.proof-measure b { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-weight: 500; }
+.proof-measure i { width: 13px; height: 13px; border-radius: 3px; box-shadow: inset 0 0 0 1px #132c4422; flex: none; }
+.proof-measure strong { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .figure-proof { gap: 10px; }
+  .proof-bar { justify-content: center; }
+  .proof-bar .segmented { width: 100%; }
+  .proof-bar .segmented button { font-size: 12px; padding-inline: 3px; flex: 1 0 auto; }
+  .proof-sheets { grid-template-columns: minmax(0,1fr); }
+  .proof-sheets figcaption,.proof-measure { padding: 7px 10px; gap: 7px; font-size: 12px; }
+  .proof-sheets .chart-preview { height: clamp(176px,58vw,350px); padding: 5px; }
+}
+@media (max-width: 365px) {
+  .proof-bar .segmented { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .proof-meta { gap: 4px 7px; font-size: 12px; }
+  .proof-meta span + span { padding-left: 7px; }
+}

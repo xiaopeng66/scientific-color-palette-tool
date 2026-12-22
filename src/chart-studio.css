@@ -1,0 +1,26 @@
+.chart-preview-shell, .chart-preview { min-width: 0; max-width: 100%; }
+.chart-preview > svg { display: block; width: 100%; max-width: 100%; height: 100%; }
+.chart-paper .is-curve .chart-preview { height: auto; }
+:is(.compare-grid, .proof-sheets, .paper-form) .chart-preview-shell:not(.is-compact) .chart-preview { height: auto; padding: 0; }
+.paper-controls { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 12px; color: #33465c; font-size: 13px; font-variant-numeric: tabular-nums; }
+.paper-controls :is(input, select) { accent-color: #245b8c; min-width: 0; margin: 0; }
+.paper-controls :is(select, input[type=number], button) { min-height: 34px; padding: 4px 8px; border: 1px solid #dde5ef; border-radius: 6px; background: white; color: inherit; font-size: 12px; }
+.paper-controls button[aria-pressed=true], .paper-controls button:hover { color: #245b8c; border-color: #a5bfd9; background: #edf5fc; }
+.paper-controls button, .paper-controls label, .paper-controls .paper-checks, .paper-reset, .paper-width, .paper-background { display: flex; align-items: center; gap: 6px; }
+.paper-width, .paper-background, .paper-checks { flex-wrap: wrap; }
+.paper-width > span, .paper-background > span { margin-right: 6px; }
+.paper-controls input[type=number] { width: 66px; }
+.paper-controls input[type=color] { width: 27px; height: 27px; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.paper-background i { width: 14px; height: 14px; border: 1px solid #c6d3df; border-radius: 3px; }
+.paper-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(146px, 100%), 1fr)); gap: 8px 16px; padding-top: 12px; border-top: 1px solid #e2e8f0; }
+.paper-pairs label { min-width: 0; }
+.paper-pairs select { flex: 1; text-overflow: ellipsis; }
+.paper-controls .paper-slider { display: grid; grid-template-columns: 46px minmax(60px, 1fr) 54px; gap: 10px; }
+.paper-slider input { width: 100%; }
+.paper-slider output { color: #245b8c; font-size: 12px; text-align: right; }
+.paper-controls .paper-checks { gap: 12px 18px; }
+/* A run can collapse to a point at the selected paper size. Use the rendered geometry. */
+.paper-form:not(:has([data-isolated])) [data-for-isolated] { display: none; }
+.paper-reset { justify-content: space-between; padding-top: 8px; border-top: 1px solid #e2e8f0; color: #526176; }
+.paper-reset small { font-size: 12px; }
+.paper-reset button { flex: none; }

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+coverage/
+/tmp/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+!.env.example
+/docs/*
+!/docs/third-party/
+!/docs/scientific-color-palette/
+/docs/scientific-color-palette/*
+!/docs/scientific-color-palette/user-guide.md
+/docs/third-party/*
+!/docs/third-party/d3-scale-chromatic-3.1.1-LICENSE.txt

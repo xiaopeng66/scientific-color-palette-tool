@@ -1,0 +1,30 @@
+.xy-panel, .xy-entry, .xy-summary, .xy-map { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: 8px; }
+.xy-panel { container-type: inline-size; font-size: 13px; gap: 14px; }
+.xy-panel textarea { width: 100%; line-height: 1.55; white-space: pre; tab-size: 10; }
+.xy-panel .xy-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.xy-tools button.text-blue { margin-left: auto; }
+.xy-panel [role=alert] { color: #9e3c23; }
+.xy-panel .xy-note { color: #784d22; }
+.xy-displaced { padding: 8px 10px; border-left: 3px solid #b68141; background: #fff8ec; overflow-wrap: anywhere; line-height: 1.55; }
+.xy-displaced p { margin: 3px 0 0; color: inherit; }
+.xy-table { overflow: auto; border: 1px solid var(--edge); border-radius: 6px; }
+.xy-table table { border-collapse: collapse; font: 12px/1.4 var(--code); width: 100%; }
+.xy-table th, .xy-table td { max-width: 220px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; padding: 5px 12px; }
+.xy-table th { background: var(--wash); font: 600 12px/1.5 'Segoe UI', 'Microsoft YaHei UI', sans-serif; white-space: normal; overflow-wrap: anywhere; }
+.xy-table tbody tr + tr td { border-top: 1px solid var(--edge); }
+.xy-pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%,235px),1fr)); gap: 8px 20px; }
+.xy-binding { display: grid; align-items: center; grid-template-columns: minmax(0,1fr) 15px minmax(0,1.32fr); gap: 8px; }
+.xy-binding span { overflow-wrap: anywhere; }
+.xy-binding small { display: block; }
+.xy-binding i { width: 15px; height: 15px; border-radius: 3px; box-shadow: inset 0 0 0 1px #0001; }
+.xy-adopt { display: flex; align-items: center; gap: 7px; }
+.xy-review { cursor: pointer; font-weight: 600; }
+.xy-review:has(:checked) { background: var(--wash); border-color: #b7cfe2; border-left-color: var(--blue); color: var(--blue); }
+.xy-axes { display: grid; grid-template-columns: minmax(0,1.2fr) repeat(2,minmax(0,1fr) minmax(0,.8fr)); gap: 8px; }
+.xy-axes label { display: grid; min-width: 0; gap: 4px; color: var(--muted); }
+.xy-axes input, .xy-axes select { width: 100%; }
+@container (max-width: 490px) {
+  .xy-table th { min-width: 88px; max-width: 158px; padding-inline: 8px; }
+  .xy-axes { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); }
+  .xy-axes label:first-child { grid-column: 1/-1; }
+}

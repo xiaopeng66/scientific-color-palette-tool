@@ -1,0 +1,62 @@
+.duo-nearest, .duo-note, .pair-actions > div, .duo-weak strong, .duo-names > span {
+  display: flex; align-items: center; gap: 7px; min-width: 0;
+}
+.duo-nearest { color: var(--muted); font-size: 12px; gap: 12px; padding: 3px 0 6px; }
+.duo-nearest button, .pair-actions button, .duo-inspection .row button {
+  color: var(--blue); background: var(--paper); font-size: 12px; min-height: 30px;
+}
+.duo-nearest button { padding-inline: 4px; margin-left: auto; }
+.duo-nearest button .icon { width: 14px; }
+.duo-names { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; min-width: 0; flex: 1; }
+.duo-names > span { gap: 5px; color: var(--ink); }
+.duo-names i, .pair-actions i, .duo-weak i {
+  width: 12px; height: 12px; flex: none; border-radius: 3px; box-shadow: inset 0 0 0 1px #213b511c;
+}
+.duo-names > span > span, .duo-weak strong span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diagnostic-metrics .duo-weak strong { font-size: 14px; min-height: 1.875em; }
+.duo-inspection { border-top: 1px solid var(--edge); padding-block: 10px; }
+.duo-inspection .row { flex-wrap: wrap; color: var(--muted); font-size: 12px; }
+.duo-inspection .row strong { color: var(--ink); }
+.pair-actions { display: grid; gap: 5px; margin-top: 6px; }
+.pair-actions > div > span { display: grid; flex: 1; min-width: 0; font-size: 13px; overflow-wrap: anywhere; }
+.pair-actions button { border: 1px solid var(--edge); }
+.pair-actions button[aria-pressed=true] { background: var(--wash); border-color: transparent; }
+.duo-note { margin-top: 6px; justify-content: space-between; }
+.duo-note p { font-size: 12px; }
+.duo-note button.outlined { padding-inline: 8px; color: var(--blue); font-size: 12px; min-height: 32px; }
+.duo-summary { margin-left: auto; font-size: 12px; color: var(--muted); }
+.duo-list { max-height: min(265px, 42vh); overflow-y: auto; padding: 3px; margin-bottom: 6px; }
+.duo-list button { width: 100%; min-height: 34px; }
+.duo-list button[aria-pressed=true] { background: var(--wash); color: var(--blue); }
+.palette-diagnostics .proof-row { grid-template-columns: 92px minmax(0,1fr) 48px; font-size: 12px; }
+.palette-diagnostics .proof-difference { display: grid; justify-items: end; gap: 1px; }
+.palette-diagnostics .proof-difference small { color: var(--muted); font-size: 10px; line-height: 1.1; }
+.diagnostic-fill-row { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,26%); align-items: center; gap: 3px 10px; margin: 4px 0 8px; padding: 8px 12px; border: 1px solid var(--edge); border-radius: 6px; color: var(--muted); font-size: 12px; }
+.diagnostic-fill-row strong { color: var(--ink); font-size: 15px; white-space: nowrap; }
+.diagnostic-fill-row > span:nth-of-type(2) { color: var(--ink); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.diagnostic-fill-row small { grid-column: 1/-1; }
+.ramp-sample-stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: 5px 14px; padding: 8px 10px; color: var(--muted); font-size: 12px; border: 1px solid var(--edge); border-radius: 6px; }
+.ramp-sample-stats strong { color: var(--ink); }
+.ramp-sample-stats small { flex-basis: 100%; }
+.duo-list button .duo-names > span > span { white-space: normal; text-align: left; overflow-wrap: anywhere; }
+.duo-proof { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.duo-proof > div { display: grid; grid-template-columns: max-content 1fr max-content; align-items: baseline; gap: 8px; }
+.duo-proof strong { color: var(--ink); font-size: 13px; }
+.duo-proof b { font-weight: 500; overflow-wrap: anywhere; }
+.duo-proof .duo-change { color: var(--blue); border-top: 1px solid var(--edge); padding-top: 5px; }
+.duo-proof .duo-change.weaker { color: #885018; }
+.compare-grid article > .proof-data { margin-top: auto; font-size: 12px; gap: 4px; }
+.compare-grid article > .proof-data dt { min-width: 0; }
+.compare-grid article > .proof-data dd { white-space: nowrap; }
+@media (max-width: 620px) {
+  .duo-nearest { gap: 6px; }
+  .duo-nearest button { gap: 3px; }
+  .duo-names { gap: 5px; }
+  .duo-names i, .duo-weak i { width: 10px; height: 10px; }
+  .diagnostic-metrics .duo-weak strong { justify-content: center; font-size: 13px; min-height: 1.73em; }
+  .palette-diagnostics .proof-row { grid-template-columns: 84px minmax(0,1fr) 42px; padding-inline: 4px; }
+  .diagnostic-fill-row { grid-template-columns: minmax(0,1fr) auto; padding-inline: 8px; }
+  .diagnostic-fill-row > span:nth-of-type(2) { grid-column: 1/-1; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  .duo-summary { font-size: 11px; }
+  .duo-note { flex-wrap: wrap; }
+}

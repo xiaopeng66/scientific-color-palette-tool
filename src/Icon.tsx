@@ -1,0 +1,48 @@
+import type { CSSProperties } from 'react';
+
+const paths = {
+  table: <><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M2 8h16m-16 4.5h16M7 8v9m5-9v9"/></>,
+  expand: <path d="M3 8V3h5m4 0h5v5m0 4v5h-5m-4 0H3v-5"/>,
+  sidebar: <><rect x="2" y="3" width="16" height="14" rx="2"/><path d="M8 3v14"/></>,
+  history: <><path d="M3 10a7 7 0 1 0 2-5L3 7m0-4v4h4M10 6v4l3 2"/></>,
+  save: <><path d="M3 3h11l3 3v11H3zM6 3v5h7V3m-7 14v-6h8v6" /></>,
+  compare: <><rect x="2" y="4" width="6" height="12" rx="1.3"/><rect x="12" y="4" width="6" height="12" rx="1.3"/></>,
+  layers: <path d="m10 2 8 4-8 4-8-4zM2 10l8 4 8-4M2 14l8 4 8-4"/>,
+  book: <><path d="M4 4a2 2 0 0 1 2-2h10v13H6a2 2 0 1 0 0 4h10M4 4v13M8 2v6l2-1.5L12 8V2"/></>,
+  adjust: <><path d="M2 5h3m4 0h9M2 10h9m4 0h3M2 15h4m4 0h8"/><circle cx="7" cy="5" r="1.9"/><circle cx="13" cy="10" r="1.9"/><circle cx="8" cy="15" r="1.9"/></>,
+  groups: <><circle cx="7" cy="6" r="3"/><path d="M2 17v-2a5 4 0 0 1 10 0v2M13 3a3 3 0 0 1 0 6m1 2a4 4 0 0 1 4 4v2"/></>,
+  checkup: <><path d="m3 5 7-3 7 3v5q0 5-7 8-7-3-7-8z"/><path d="m7 10 2 2 4-5"/></>,
+  optimize: <path d="m8 4 1.9 5.1L15 11l-5.1 1.9L8 18l-1.9-5.1L1 11l5.1-1.9zM15 1v6m-3-3h6"/>,
+  upload: <path d="M10 13V3m-4 4 4-4 4 4M3 13v4h14v-4"/>,
+  code: <path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 3 8 17"/>,
+  search: <><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></>,
+  star: <path d="m10 2 2.5 5 5.5.8-4 4 .95 5.5-4.95-2.6-4.95 2.6.95-5.5-4-4L7.5 7z"/>,
+  plus: <path d="M4 10h12M10 4v12"/>,
+  minus: <path d="M4 10h12"/>,
+  pin: <><path d="m8 4 7-2 3 3-2 7-3-1-3 4-5-5 4-3zM7 13l-5 5"/></>,
+  lock: <><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7 0v3m-3.5 4v1"/></>,
+  unlock: <><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6.5 9V6a3.5 3.5 0 0 1 7-1m-3.5 8v1"/></>,
+  undo: <><path d="M8 4 4 8l4 4" /><path d="M4 8h8a5 5 0 0 1 0 10H9" /></>,
+  redo: <><path d="m12 4 4 4-4 4" /><path d="M16 8H8a5 5 0 0 0 0 10h3" /></>,
+  reset: <><path d="M4 8a7 7 0 1 1 0 6" /><path d="M4 3v5h5" /></>,
+  link: <><path d="m8 12 4-4" /><path d="m7 7 2-2a4.2 4.2 0 0 1 6 6l-2 2M13 13l-2 2a4.2 4.2 0 0 1-6-6l2-2" /></>,
+  edit: <><path d="m12.5 3.5 4 4M4 12l9-9a1.5 1.5 0 0 1 2 0l2 2a1.5 1.5 0 0 1 0 2l-9 9-5 1z" /></>,
+  chevron: <path d="m6 8 4 4 4-4" />,
+  external: <><path d="M11 3h6v6m0-6-8 8" /><path d="M8 4H4a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-4" /></>,
+  download: <><path d="M10 3v10m-4-4 4 4 4-4M3 13v4h14v-4" /></>,
+  copy: <><rect x="7" y="7" width="10" height="10" rx="2" /><path d="M12 7V3H3v9h4" /></>,
+  arrowLeft: <path d="m8 5-5 5 5 5M3 10h14" />,
+  arrowRight: <path d="m12 5 5 5-5 5M17 10H3" />,
+  reverse: <><path d="m14 3 3 3-3 3M3 6h14M6 11l-3 3 3 3m11-3H3" /></>,
+  line: <><path d="M3 3v14h14M5 12l4-5 4 3 4-6" /></>,
+  bar: <><path d="M3 3v14h14M7 14V9m4 5V5m4 9v-7" /></>,
+  scatter: <><path d="M3 3v14h14" /><circle cx="7" cy="11" r="1" /><circle cx="11" cy="7" r="1" /><circle cx="15" cy="9" r="1" /><circle cx="14" cy="4" r="1" /></>,
+  heatmap: <><rect x="3" y="3" width="14" height="14" rx="1.5" /><path d="M3 8h14M3 12h14M8 3v14m4-14v14" /></>,
+  check: <path d="m4 10 4 4 8-8" />,
+  close: <path d="m5 5 10 10M15 5 5 15" />,
+  info: <><circle cx="10" cy="10" r="7" /><path d="M10 9v5m0-8v.1" /></>,
+} as const;
+
+export function Icon({ name, className, style }: { name: keyof typeof paths; className?: string; style?: CSSProperties }) {
+  return <svg className={`icon${className ? ` ${className}` : ''}`} viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={style}>{paths[name]}</svg>;
+}
