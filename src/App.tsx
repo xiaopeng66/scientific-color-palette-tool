@@ -23,6 +23,23 @@ import type { PairFocus } from './pair-analysis';
 import { pairIndices } from './pair-analysis';
 import { fitsXY, type XYSession } from './xy-data';
 import { DataPanel } from './DataPanel';
+import { disableVisits, isOnlineStudio, privacyRequested, visitsDisabled } from './visits';
+
+function VisitPrivacy() {
+  const [disabled, setDisabled] = useState(visitsDisabled);
+  const [saved, setSaved] = useState(true);
+  return <details className="visit-privacy">
+    <summary>隐私与访问统计</summary>
+    <p>实验数据、配色和导出文件仅在本机处理。在线版通过 Cloudflare 统计访问时间、来源域名、国家或地区、设备与浏览器类别，使用本站随机 ID 区分回访。统计库不保存 IP，记录保留 90 天。</p>
+    {privacyRequested() ? <p>已按浏览器的隐私设置关闭统计。</p> : <label>
+      <input type="checkbox" checked={disabled} onChange={event => {
+        setSaved(disableVisits(event.target.checked));
+        setDisabled(visitsDisabled());
+      }}/>此浏览器不再参与统计（不影响已记录的访问）
+    </label>}
+    {!saved && <p role="status">无法保存偏好，仅本次打开有效。</p>}
+  </details>;
+}
 
 function unavailablePanel() {
   return { default: () => <p role="alert">面板未能加载。请关闭面板，保存配色后刷新页面。</p> };
@@ -177,6 +194,7 @@ export default function App() {
         <summary><Icon name="code"/><h2>色值与导出</h2><span className="grow"/><span>{exportOptions.find(o => o.id === format)?.label} · sRGB</span><Icon name="chevron"/></summary>
         <ExportPanel open={exportOpen} work={work} format={format} change={setFormat} notify={notify} select={select} packet={packet}/>
       </details>
+      {import.meta.env.MODE === 'production' && isOnlineStudio() && <VisitPrivacy/>}
     </main>
     <div className="mobile-tabs">{tabs.map(([id,icon,label]) => <button aria-pressed={tab === id} key={id} onClick={() => navigate(id)}><Icon name={icon}/>{label}</button>)}
       <button aria-pressed={dock} aria-label="悬浮预览" onClick={() => { if (tab !== 'edit') navigate('edit'); setDock(!dock); }}><Icon name="pin"/>悬浮图</button>

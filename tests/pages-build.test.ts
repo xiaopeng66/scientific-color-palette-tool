@@ -40,6 +40,11 @@ describe('GitHub Pages release', () => {
     expect(script).not.toMatch(/__VITE_(?:PRELOAD|ASSET|PUBLIC_ASSET)__/);
   });
 
+  it('includes the private-data-free view endpoint only in the website build', () => {
+    expect(script).toContain('https://welfare-hit.1847531284.workers.dev/palette');
+    expect(script).toContain('隐私与访问统计');
+  });
+
   it('keeps standalone self-contained when the website uses a subpath', async () => {
     const result = await build({ mode: 'standalone', logLevel: 'silent', build: { write: false } });
     if (Array.isArray(result) || !('output' in result)) throw new Error('Expected one build output.');
@@ -49,5 +54,6 @@ describe('GitHub Pages release', () => {
     const standalone = typeof entry.source === 'string' ? entry.source : new TextDecoder().decode(entry.source);
     expect(standalone.includes(`${basePath}assets/`)).toBe(false);
     expect(standalone).not.toMatch(/<script\b[^>]*\bsrc=/);
+    expect(standalone).not.toMatch(/welfare-hit|X-Palette-View|scientific-palette:visits|隐私与访问统计/);
   }, 20000);
 });

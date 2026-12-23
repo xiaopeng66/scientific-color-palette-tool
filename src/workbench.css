@@ -10,6 +10,9 @@
 .topbar nav button[aria-current] { color: var(--blue); font-weight: 650; }
 .topbar nav button[aria-current]::after { content: ''; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--blue); border-radius: 2px 2px 0 0; }
 .mobile-library,.mobile-tabs,.preview-dock { display: none; }
+.visit-privacy { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+.visit-privacy summary { display: list-item; width: fit-content; padding-block: 7px; }
+.visit-privacy label { display: flex; align-items: center; gap: 5px; padding-block: 8px; }
 .workspace {
   display: grid; gap: var(--gap); padding-block: var(--gap) 32px;
   grid-template-columns: clamp(236px,17.2vw,252px) minmax(0,43fr) minmax(0,57fr);
